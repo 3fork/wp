@@ -1,0 +1,18 @@
+In the terminal run, mongod - -version and mongosh - -version
+ 2. Set the environment variables for the system to recognize the commands 
+3. Now run, mongosh command and enter test> use usermanaged usermanaged>db.createCollection(“transaction”) and exit
+ 4. After creating Database and Collection from the terminal window, create a JSON file called transaction.json by clicking on File->New File in the current directory. 
+5. After the creation of transaction.json document file, import the document into the terminal window.
+ 6. Now change the path from current directory to the mongodb database tool folder to recognize the mongoimport command using cd command
+ 7. To import run, ./mongoimport - - db usermanaged - - collection transaction - - file “<path to transaction.json file>” - - jsonArray
+ 8. Goto new terminal window and run, mongosh command test>use usermanaged usermanaged>db.transaction.find().pretty() 
+9. Now we can observe that the bulk data from json file is being displayed onto the terminal window. 
+[ { "_id":1, "name":"Anil", "dept":"AIML",         "marks":80     },  
+   {         "_id":2,         "name":"Sagar",         "dept":"CSE",         "marks":90     } ] 
+ Execution Steps 1b: 
+1. Create a new JSON file called transactions_upsert.json by clicking on File->New File in the current directory.
+ 2. After the creation of transaction_upsert.json document file, import the document into the terminal window.
+ 3. In the terminal window, change the path from current directory to the mongodb database tool folder to recognize the mongoimport command using cd command.  
+  4. Now run, ./mongoimport --db usermanaged --collection transaction --file "< path to transactions_upsert. json file >" --jsonArray --mode upsert 
+5. Goto new terminal window and run, mongosh command and enter test>use usermanaged usermanaged>db.transaction.find().pretty() 
+6. Now we can observe that the new record from the transaction_upsert.json file is being displayed onto the terminal window. 

@@ -1,0 +1,113 @@
+// ===========================
+// Program 9(a)
+// Text Search using Catalog
+// ===========================
+
+
+// Create Database
+
+use kannadaMovies
+
+
+// Create Collection
+
+db.createCollection("catalog")
+
+
+// Import CSV using MongoDB Compass
+// Verify Loaded Documents
+
+db.catalog.countDocuments()
+
+
+
+// Create Text Index
+
+db.catalog.createIndex({
+
+ name: "text",
+ genre: "text"
+
+})
+
+
+
+// Text Search by Word (name field)
+
+db.catalog.find({
+
+ $text: {
+  $search: "maga"
+ }
+
+})
+
+
+
+// Text Search by Genre
+
+db.catalog.find({
+
+ $text: {
+  $search: "comedy"
+ }
+
+})
+
+
+
+// Text Search by Phrase
+
+db.catalog.find({
+
+ $text: {
+  $search: "\"tappida Maga\""
+ }
+
+})
+
+
+
+
+// ===========================
+// Program 9(b)
+// Excluding Words / Phrases
+// ===========================
+
+
+// Exclude Word "action"
+
+db.catalog.find({
+
+ $text: {
+  $search: "crime romance -action"
+ },
+
+ year: 2021
+
+})
+
+
+
+
+// Exclude Phrase "da maga"
+
+db.catalog.find({
+
+ $text: {
+  $search: 'maga -"da maga"'
+ }
+
+})
+
+
+
+// Alternative Syntax
+
+db.catalog.find({
+
+ $text: {
+  $search: "maga -\\\"da maga\\\""
+ }
+
+})

@@ -1,0 +1,29 @@
+search-app.js
+import React, { useState } from 'react';
+function App() {
+const [query, setQuery] = useState('');
+const items = ["Apple", "Banana", "Orange", "Mango", "Grapes"];
+const filteredItems = items.filter(item =>
+item.toLowerCase().includes(query.toLowerCase())
+);
+return (
+<div>
+<h2>Search Filter</h2>
+<input
+type="text"
+placeholder="Search fruits..."
+value={query}
+onChange={(e) => setQuery(e.target.value)}
+/>
+<ul>
+{filteredItems.map((item, index) => <li key={index}>{item}</li>)}
+</ul>
+</div>
+);
+}
+export default App;
+>Execution steps:
+1. Check the installation in terminal window by running, node -v and npm -v.
+2. Open frontend folder and Create react app by using, npx create-react-app search-app in the terminal window.
+3. Change the directory using cd command by typing, cd search-app.
+4. From the explorer window, goto search-app folder/src/app.js and type the above code in it.

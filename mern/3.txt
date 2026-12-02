@@ -1,0 +1,30 @@
+server.js
+a>>
+const http = require('http');
+http.createServer((req, res) => {
+const cookies = req.headers.cookie;
+res.writeHead(200, {'Content-Type': 'text/plain'});
+res.end(`Cookies from request: ${cookies || 'No cookies found'}`);
+}).listen(3000, () => console.log('Server running on port 3000'));
+Execution Steps:
+1. In Terminal Type, mkdir <dir_name>
+2. cd <dir_name>
+3. npm init -y
+4. create server.js file in VSCode and type the above code.
+5. In terminal type, node server.js->Enter
+6. goto Google Chrome and type in the URL-> localhost:3000->Enter.
+7. To get the cookie information, Goto chrome settings->more tools->developer tools
+8. Then, console-> type, document.cookie=”pavan”->enter.
+9. Refresh the chrome and see the user cookie information.
+b>>
+carObject.js
+let car = { make: "Toyota", model: "Corolla", year: 2022 };
+console.log("Original Properties:", Object.keys(car));
+delete car.model;
+console.log("After Deletion:", car);
+console.log("Length of object:", Object.keys(car).length);
+>Execution Steps:
+1. create carObject.js file in VSCode and type the above code.
+2. In terminal type, cd <dir_name> #goto the current directory created earlier for 3a
+3. Then type, node carObject.js -> Enter
+4. Now we can see the output in the terminal.

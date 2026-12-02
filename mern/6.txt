@@ -1,0 +1,38 @@
+Index.html
+<form id="myForm">
+Name: <input type="text" id="name"><br>
+Email: <input type="text" id="email"><br>
+<button type="button" onclick="sendData()">Submit</button>
+</form>
+<script>
+function sendData() {
+const data = {
+name: document.getElementById('name').value,
+email: document.getElementById('email').value
+};
+fetch('/submit', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify(data)
+}).then(res => res.text()).then(alert);
+}
+</script>
+     Server6.js
+const express = require('express');
+const app = express();
+app.use(express.json());
+app.use(express.static(__dirname));
+app.post('/submit', (req, res) => {
+console.log("Received Data:", req.body);
+res.send("Data received successfully via Ajax!");
+});
+app.listen(3000, () => console.log('Server running on 3000'));
+>Execution Steps:
+1. In the Terminal type, node –version
+2. npm install express
+3. npm init -y
+4. node server6.js
+5. After the above command, it will show like, Server running on port 3000 in terminal
+6. Then goto Chrome and type in the URL-> http://localhost:3000 and enter.
+7. Fill the form by sending name and email via form and submit it.
+8. Observe the output in the terminal window.

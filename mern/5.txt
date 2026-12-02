@@ -1,0 +1,22 @@
+Crud.js
+const fs = require('fs');
+const filename = 'data.txt';
+// Create / Update
+fs.writeFileSync(filename, 'Hello, this is the initial text.\n');
+console.log("File Created.");
+// Read
+let content = fs.readFileSync(filename, 'utf8');
+console.log("Read Data:", content);
+// Update (Append)
+fs.appendFileSync(filename, 'This is appended text.');
+console.log("File Updated.");
+// Read Updated data
+let updata = fs.readFileSync(filename, 'utf8');
+console.log("Updated Data:", updata);
+// Delete
+fs.unlinkSync(filename);
+console.log("File Deleted.");
+>Execution Steps:
+1. create crud.js file in VSCode and type the above code.
+2. In the terminal->E:\BMSIT DATA\Mern lab\Backend> node crud.js
+3. Now we can see the output in the terminal.

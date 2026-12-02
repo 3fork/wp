@@ -1,0 +1,207 @@
+// ===========================
+// Program 8(a)
+// Different Types of Indexes
+// ===========================
+
+
+// Insert Sample Documents
+
+db.employees.insertMany([
+
+{
+ name: "Alice",
+ email: "alice@example.com",
+ dept: "HR",
+ skills: [
+  "communication",
+  "leadership"
+ ]
+},
+
+{
+ name: "Bob",
+ email: "bob@example.com",
+ dept: "Engineering",
+ skills: [
+  "JavaScript",
+  "MongoDB"
+ ]
+},
+
+{
+ name: "Charlie",
+ dept: "HR",
+ skills: [
+  "recruitment"
+ ]
+},
+
+{
+ name: "David",
+ email: "david@example.com",
+ dept: "Engineering"
+},
+
+{
+ name: "Eve",
+ email: "eve@example.com",
+ dept: "Finance",
+ skills: [
+  "accounting",
+  "Excel"
+ ]
+}
+
+])
+
+
+
+// 1. Unique Index
+
+db.employees.createIndex(
+{
+ email: 1
+},
+{
+ unique: true
+})
+
+
+
+// 2. Sparse Index
+
+db.employees.createIndex(
+{
+ email: 1
+},
+{
+ sparse: true
+})
+
+
+
+// 3. Compound Index
+
+db.employees.createIndex({
+ dept: 1,
+ name: 1
+})
+
+
+
+// Example Query
+
+db.employees.find({
+ dept: "HR",
+ name: "Alice"
+})
+
+
+
+// 4. Multikey Index
+
+db.employees.createIndex({
+ skills: 1
+})
+
+
+
+// Example Query
+
+db.employees.find({
+ skills: "MongoDB"
+})
+
+
+
+// View All Indexes
+
+db.employees.getIndexes()
+
+
+
+// ===========================
+// Program 8(b)
+// Query Optimization
+// ===========================
+
+
+// Insert Documents
+
+db.products.insertMany([
+
+{
+ name: "Laptop",
+ category: "Electronics",
+ price: 1000,
+ stock: 10
+},
+
+{
+ name: "Smartphone",
+ category: "Electronics",
+ price: 500,
+ stock: 50
+},
+
+{
+ name: "Desk Chair",
+ category: "Furniture",
+ price: 150,
+ stock: 5
+},
+
+{
+ name: "Notebook",
+ category: "Stationery",
+ price: 5,
+ stock: 100
+},
+
+{
+ name: "Monitor",
+ category: "Electronics",
+ price: 200,
+ stock: 20
+}
+
+])
+
+
+
+// Query Without Index
+
+db.products.find({
+ category: "Electronics",
+ price: {
+  $lt: 600
+ }
+}).explain("executionStats")
+
+
+
+// Create Index
+
+db.products.createIndex({
+ category: 1,
+ price: 1
+})
+
+
+
+// Query With Index
+
+db.products.find({
+ category: "Electronics",
+ price: {
+  $lt: 600
+ }
+}).explain("executionStats").executionStats.totalDocsExamined
+
+
+db.products.find({
+ category: "Electronics",
+ price: {
+  $lt: 600
+ }
+}).explain("executionStats").executionStats.executionTimeMillisEstimate

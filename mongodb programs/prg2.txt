@@ -1,0 +1,168 @@
+// ============================
+// PROGRAM 2(a)
+// Projection Operations
+// ============================
+
+
+// Include Specific Fields
+
+db.BookDetails.find(
+{},
+{
+ category: 1,
+ title: 1,
+ price: 1
+})
+
+
+
+// Include Fields and Exclude _id
+
+db.BookDetails.find(
+{},
+{
+ category: 1,
+ title: 1,
+ price: 1,
+ _id: 0
+})
+
+
+
+// Projection with Condition
+
+db.BookDetails.find(
+{
+ title: "Clean Code"
+},
+{
+ category: 1,
+ title: 1,
+ price: 1,
+ _id: 0
+})
+
+
+
+// Exclude Specific Fields
+
+db.BookDetails.find(
+{
+ title: "Clean Code"
+},
+{
+ category: 0,
+ _id: 0
+})
+
+
+
+
+// ============================
+// PROGRAM 2(b)
+// Limit, Skip and Sort
+// ============================
+
+
+// Count Documents
+
+db.BookDetails.countDocuments()
+
+
+
+// Display First 5 Documents
+
+db.BookDetails.find().limit(5)
+
+
+
+// Projection with Limit
+
+db.BookDetails.find(
+{},
+{
+ category: 1,
+ title: 1,
+ price: 1,
+ _id: 0
+}).limit(5)
+
+
+
+// Skip First 2 Documents
+
+db.BookDetails.find().skip(2)
+
+
+
+// Sort Documents
+
+db.BookDetails.find()
+.skip(2)
+.sort({
+ category: 1
+})
+
+
+
+db.BookDetails.find()
+.sort()
+.limit(4)
+
+
+
+db.BookDetails.find(
+{},
+{
+ title: 1,
+ author: 1,
+ year: 1,
+ _id: 0
+})
+.sort()
+.limit(4)
+
+
+
+db.BookDetails.find(
+{},
+{
+ title: 1,
+ author: 1,
+ year: 1,
+ _id: 0
+})
+.sort({
+ year: 1
+})
+.limit(6)
+
+
+
+db.BookDetails.find(
+{},
+{
+ title: 1,
+ author: 1,
+ year: 1,
+ _id: 0
+})
+.sort({
+ year: -1
+})
+.limit(6)
+
+
+
+db.BookDetails.find(
+{},
+{
+ title: 1,
+ author: 1,
+ year: 1,
+ _id: 0
+})
+.sort({
+ created_at: -1
+})
+.limit(4)

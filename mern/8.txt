@@ -1,0 +1,22 @@
+route.js
+const express = require('express');
+const app = express();
+// User Route
+app.get('/user', (req, res) => {
+res.json({ role: "User", name: "John Doe", status: "Active" });
+});
+// Admin Route
+app.get('/admin', (req, res) => {
+res.json({ role: "Admin", name: "Super User", privileges: ["read", "write", "delete"] });
+});
+app.listen(3000, () => console.log('Routing server listening on port 3000'));
+>Execution steps:
+1. Check the installation in terminal window by running, node -v and npm -v.
+2. Create a project folder using, mkdir <dir_name> and use cd command to change the path to the current directory.
+3. Initialize the project using, npm init -y.
+4. Install Express using, npm install express.
+5. Create a new file called route.js and type the above code.
+6. Run the server using, node route.js
+7. Now open browser and type in the url, http://localhost:3000/user and enter.
+8. Follow the same for the admin route by typing in the url, http://localhost:3000/admin.
+9. Observe the output for both the user and admin route being displayed on the browser

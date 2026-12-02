@@ -1,0 +1,111 @@
+// Create Database
+use ProgrammingBooks
+
+// Create Collection
+db.createCollection("BookDetails")
+
+// Insert Single Document
+db.BookDetails.insertOne({
+ _id: 1,
+ title: "Clean Code",
+ author: "Robert C. Martin",
+ category: "Software Development",
+ year: 2008
+})
+
+// Insert Multiple Documents
+db.BookDetails.insertMany([
+{
+ _id: 2,
+ title: "Clean Code",
+ author: "Robert C. Martin",
+ category: "Software Development",
+ year: 2008
+},
+
+{
+ _id: 3,
+ title: "JavaScript: The Good Parts",
+ author: "Douglas Crockford",
+ category: "JavaScript",
+ year: 2008
+},
+
+{
+ _id: 4,
+ title: "Design Patterns",
+ author: "Erich Gamma",
+ category: "Software Design",
+ year: 1994
+},
+
+{
+ _id: 5,
+ title: "Introduction to Algorithms",
+ author: "Thomas H. Cormen",
+ category: "Algorithms",
+ year: 2009
+},
+
+{
+ _id: 6,
+ title: "Python Crash Course",
+ author: "Eric Matthes",
+ category: "Python",
+ year: 2015
+}
+])
+
+// Display All Documents
+db.BookDetails.find()
+
+db.BookDetails.find().pretty()
+
+// Where Clause
+db.BookDetails.find({
+ year: 2008
+}).pretty()
+
+db.BookDetails.find({
+ year: {
+  $eq: 2008
+ }
+}).pretty()
+
+db.BookDetails.find({
+ $where: "this.year==2008"
+}).pretty()
+
+// AND Operator
+db.BookDetails.find({
+ $and: [
+  {
+   category: "Software Development"
+  },
+  {
+   year: 2008
+  }
+ ]
+}).pretty()
+
+// OR Operator
+db.BookDetails.find({
+ $or: [
+  {
+   category: "JavaScript"
+  },
+  {
+   year: 2015
+  }
+ ]
+}).pretty()
+
+// IN Operator
+db.BookDetails.find({
+ category: {
+  $in: [
+   "javascript",
+   "Software Development"
+  ]
+ }
+}).pretty()

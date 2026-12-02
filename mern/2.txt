@@ -1,0 +1,20 @@
+ Setup sample data
+db.sales.insertMany([
+{ Name: "Somu", Payment: { Total: 600 }, Transaction: { Price: 400 } },
+{ Name: "Alice", Payment: { Total: 800 }, Transaction: { Price: 350 } },
+{ Name: "Bob", Payment: { Total: 200 }, Transaction: { Price: 200 } }
+]);
+// 2. Find any record where Name is Somu
+db.sales.find({ Name: "Somu" });
+// 3. Find any record where total payment amount is 600
+db.sales.find({ "Payment.Total": 600 });
+// 4. Find any record where price is between 300 to 500
+db.sales.find({ "Transaction.Price": { $gte: 300, $lte: 500 } });
+// 5. Calculate the total transaction amount
+db.sales.aggregate([ { $group: { _id: null, TotalAmount: { $sum: "$Payment.Total" } } } ]);
+>Execution Steps:
+1. In the terminal run, mongod - -version
+2. Then check for, mongosh --version
+3. Now run, mongosh  test> use usermanaged     usermanaged>db.createCollection(“sales”)
+4. Type the above given program queries inside the sales collection.
+5. Now observe the output for each of the queries.
